@@ -149,7 +149,10 @@ class MPScraper:
                         self.save_article(item)
                     
                     print(f"  - 第 {i+1} 页: 抓取 {len(msg_list)} 篇")
-                    time.sleep(random.randint(3, 6)) # 随机延时
+                    # 增加翻页延时，避免触发频率限制
+                    sleep_time = random.randint(15, 25)
+                    print(f"  - 休息 {sleep_time} 秒...")
+                    time.sleep(sleep_time) 
                 else:
                     print(f"  - 获取列表失败: {data}")
                     break
@@ -185,9 +188,15 @@ class MPScraper:
                 fakeid, nickname = self.search_account(name)
                 
                 if fakeid:
+                    # 搜索到公众号后，模拟点击进入的思考时间
+                    time.sleep(random.randint(3, 8))
+                    
                     self.get_articles(fakeid, nickname)
-                    # 每个公众号之间多休息一会
-                    time.sleep(random.randint(5, 10))
+                    
+                    # 每个公众号之间增加较长时间的休息，避免账号被封
+                    sleep_time = random.randint(30, 60)
+                    print(f"公众号 [{name}] 处理完毕，休息 {sleep_time} 秒...")
+                    time.sleep(sleep_time)
                 else:
                     print(f"未找到公众号: {name}")
 
